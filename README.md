@@ -6,6 +6,8 @@ the exact reason. A duplicate is never written twice.
 
 The company, **Atelier Lumen**, its suppliers and every invoice in this repository are fictional.
 
+**Live:** https://invoice-document-pipeline.onrender.com (free hosting: the first visit can take a minute)
+
 ## What it looks like
 
 ![An invoice whose total is wrong by 10 euros: the document, the reason, and the field in question marked](docs/screens/review.jpg)
@@ -14,7 +16,7 @@ The company, **Atelier Lumen**, its suppliers and every invoice in this reposito
 |---|---|---|
 | ![A clean invoice is approved by itself](docs/screens/sent.jpg) | ![What Slack, QuickBooks and the sheet received](docs/screens/outside.jpg) | ![On a phone](docs/screens/suppliers-phone.jpg) |
 
-These are screens of the public demo, running on a laptop. Google, Slack and QuickBooks are stand-ins there, and a simple program reads the typed PDFs instead of an AI.
+These are screens of the live demo. Google, Slack and QuickBooks are stand-ins there, and a simple program reads the typed PDFs instead of an AI.
 
 ## How it works
 
@@ -88,16 +90,18 @@ python3.11 -m venv .venv && .venv/bin/pip install -e '.[dev]'
 
 Open http://127.0.0.1:8010 and sign in with any name and the password `sandbox-admin`.
 
-### The public demo
+### The live demo
 
-The same program with sample data, made for visitors: everybody gets a private copy without signing up, and it is deleted after
-30 minutes without use. Three new invoices can be sent in. Without an AI key, a simple program reads typed PDFs; scans and photos go to a person.
+https://invoice-document-pipeline.onrender.com runs the same program with sample data, made for visitors: everybody gets a private copy
+without signing up, and it is deleted after 30 minutes without use. Three new invoices can be sent in. Without an AI key, a simple program reads typed PDFs; scans and photos go to a person.
+
+To run it yourself:
 
 ```bash
 .venv/bin/python -m demo.live
 ```
 
-Open http://127.0.0.1:8051. It fits a free server with 512 MB of memory; [`render.yaml`](render.yaml) is ready for Render. With
+Open http://127.0.0.1:8051. It fits a free server with 512 MB of memory; [`render.yaml`](render.yaml) has the settings for Render. With
 `ANTHROPIC_API_KEY` set, Claude does the work, and all visitors together can spend at most `DEMO_DAILY_USD` per day (1 dollar).
 
 ## Set up for a client
@@ -166,7 +170,8 @@ real one, set the Anthropic and OCR keys and run:
 ```
 
 It compares every field with what is printed and writes `docs/accuracy.md`, by field and by type of document. The goal is
-95% on clean documents. Also not tried yet: live Google, Slack, QuickBooks, Mistral and Azure accounts, and the Docker build.
+95% on clean documents. Also not tried yet: live Google, Slack, QuickBooks, Mistral and Azure accounts. The Docker image is built and tested on GitHub, but a full
+client installation with `docker compose` has not been run.
 
 **Time saved.** The Report page shows the measured minutes per review. For the comparison, time the same person typing ten
 of the same invoices by hand.
