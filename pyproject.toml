@@ -1,0 +1,23 @@
+[project]
+name = "invoice-document-pipeline"
+version = "1.0.0"
+description = "Supplier invoices from email or Drive to validated accounting rows, with a human review queue"
+requires-python = ">=3.11"
+dependencies = ["fastapi>=0.169", "uvicorn>=0.40", "httpx>=0.28", "pydantic>=2.14", "pyjwt[crypto]>=2.10", "tzdata", "python-multipart>=0.0.20", "anthropic>=2.25,<3", "pypdfium2>=5", "pillow>=12"]
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "reportlab>=5"]
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.setuptools.package-data]
+invoices = ["style.css"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+[tool.ruff]
+line-length = 120
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["B008", "E501"]

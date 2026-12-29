@@ -1,0 +1,1063 @@
+{
+ "01-moreau-fm-2026-1101.pdf": {
+  "type": "clean PDF",
+  "status": "approved",
+  "reasons": [],
+  "printed": {
+   "document_type": "invoice",
+   "language": "fr",
+   "supplier_name": "Papeterie Moreau SARL",
+   "supplier_vat_number": "FR11222333444",
+   "supplier_iban": "FR7600000000000000000000001",
+   "invoice_number": "FM-2026-1101",
+   "invoice_date": "2026-11-03",
+   "due_date": "2026-12-03",
+   "payment_terms": "Paiement à 30 jours",
+   "currency": "EUR",
+   "lines": [
+    {
+     "description": "Ramettes papier A4 80 g",
+     "quantity": "12",
+     "unit_price": "4.90",
+     "amount": "58.80",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Classeurs à levier",
+     "quantity": "20",
+     "unit_price": "2.35",
+     "amount": "47.00",
+     "vat_rate": "20"
+    }
+   ],
+   "vat": [
+    {
+     "rate": "20",
+     "base": "105.80",
+     "amount": "21.16"
+    }
+   ],
+   "total_net": "105.80",
+   "total_vat": "21.16",
+   "total_gross": "126.96",
+   "unreadable_fields": []
+  }
+ },
+ "02-moreau-fm-2026-1148.pdf": {
+  "type": "clean PDF",
+  "status": "approved",
+  "reasons": [],
+  "printed": {
+   "document_type": "invoice",
+   "language": "fr",
+   "supplier_name": "Papeterie Moreau SARL",
+   "supplier_vat_number": "FR11222333444",
+   "supplier_iban": "FR7600000000000000000000001",
+   "invoice_number": "FM-2026-1148",
+   "invoice_date": "2026-11-17",
+   "due_date": "2026-12-17",
+   "payment_terms": "Paiement à 30 jours",
+   "currency": "EUR",
+   "lines": [
+    {
+     "description": "Cartouches d'encre noire",
+     "quantity": "3",
+     "unit_price": "38.50",
+     "amount": "115.50",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Guide pratique (livre)",
+     "quantity": "2",
+     "unit_price": "18.00",
+     "amount": "36.00",
+     "vat_rate": "5.5"
+    }
+   ],
+   "vat": [
+    {
+     "rate": "5.5",
+     "base": "36.00",
+     "amount": "1.98"
+    },
+    {
+     "rate": "20",
+     "base": "115.50",
+     "amount": "23.10"
+    }
+   ],
+   "total_net": "151.50",
+   "total_vat": "25.08",
+   "total_gross": "176.58",
+   "unreadable_fields": []
+  }
+ },
+ "03-moreau-fm-2026-1203.pdf": {
+  "type": "clean PDF",
+  "status": "approved",
+  "reasons": [],
+  "printed": {
+   "document_type": "invoice",
+   "language": "fr",
+   "supplier_name": "Papeterie Moreau SARL",
+   "supplier_vat_number": "FR11222333444",
+   "supplier_iban": "FR7600000000000000000000001",
+   "invoice_number": "FM-2026-1203",
+   "invoice_date": "2026-12-02",
+   "due_date": "2027-01-01",
+   "payment_terms": "Paiement à 30 jours",
+   "currency": "EUR",
+   "lines": [
+    {
+     "description": "Enveloppes C5, boîte de 500",
+     "quantity": "4",
+     "unit_price": "21.75",
+     "amount": "87.00",
+     "vat_rate": "20"
+    }
+   ],
+   "vat": [
+    {
+     "rate": "20",
+     "base": "87.00",
+     "amount": "17.40"
+    }
+   ],
+   "total_net": "87.00",
+   "total_vat": "17.40",
+   "total_gross": "104.40",
+   "unreadable_fields": []
+  }
+ },
+ "04-northwind-nw-88213.pdf": {
+  "type": "clean PDF",
+  "status": "approved",
+  "reasons": [],
+  "printed": {
+   "document_type": "invoice",
+   "language": "en",
+   "supplier_name": "Northwind Hosting Ltd",
+   "supplier_vat_number": "GB111222333",
+   "supplier_iban": "GB00TEST00000000000001",
+   "invoice_number": "NW-88213",
+   "invoice_date": "2026-11-01",
+   "due_date": "2026-11-15",
+   "payment_terms": "Net 14 days",
+   "currency": "EUR",
+   "lines": [
+    {
+     "description": "Managed server, November",
+     "quantity": "1",
+     "unit_price": "249.00",
+     "amount": "249.00",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Extra backup space, 200 GB",
+     "quantity": "2",
+     "unit_price": "12.50",
+     "amount": "25.00",
+     "vat_rate": "20"
+    }
+   ],
+   "vat": [
+    {
+     "rate": "20",
+     "base": "274.00",
+     "amount": "54.80"
+    }
+   ],
+   "total_net": "274.00",
+   "total_vat": "54.80",
+   "total_gross": "328.80",
+   "unreadable_fields": []
+  }
+ },
+ "05-northwind-nw-88790.pdf": {
+  "type": "clean PDF",
+  "status": "approved",
+  "reasons": [],
+  "printed": {
+   "document_type": "invoice",
+   "language": "en",
+   "supplier_name": "Northwind Hosting Ltd",
+   "supplier_vat_number": "GB111222333",
+   "supplier_iban": "GB00TEST00000000000001",
+   "invoice_number": "NW-88790",
+   "invoice_date": "2026-12-01",
+   "due_date": "2026-12-15",
+   "payment_terms": "Net 14 days",
+   "currency": "EUR",
+   "lines": [
+    {
+     "description": "Managed server, December",
+     "quantity": "1",
+     "unit_price": "249.00",
+     "amount": "249.00",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Extra backup space, 200 GB",
+     "quantity": "2",
+     "unit_price": "12.50",
+     "amount": "25.00",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Domain renewal",
+     "quantity": "3",
+     "unit_price": "14.20",
+     "amount": "42.60",
+     "vat_rate": "20"
+    }
+   ],
+   "vat": [
+    {
+     "rate": "20",
+     "base": "316.60",
+     "amount": "63.32"
+    }
+   ],
+   "total_net": "316.60",
+   "total_vat": "63.32",
+   "total_gross": "379.92",
+   "unreadable_fields": []
+  }
+ },
+ "06-northwind-nw-88791.pdf": {
+  "type": "clean PDF",
+  "status": "approved",
+  "reasons": [],
+  "printed": {
+   "document_type": "invoice",
+   "language": "en",
+   "supplier_name": "Northwind Hosting Ltd",
+   "supplier_vat_number": "GB111222333",
+   "supplier_iban": "GB00TEST00000000000001",
+   "invoice_number": "NW-88791",
+   "invoice_date": "2026-12-01",
+   "due_date": "2026-12-15",
+   "payment_terms": "Net 14 days",
+   "currency": "EUR",
+   "lines": [
+    {
+     "description": "Support hours",
+     "quantity": "2.5",
+     "unit_price": "85.00",
+     "amount": "212.50",
+     "vat_rate": "20"
+    }
+   ],
+   "vat": [
+    {
+     "rate": "20",
+     "base": "212.50",
+     "amount": "42.50"
+    }
+   ],
+   "total_net": "212.50",
+   "total_vat": "42.50",
+   "total_gross": "255.00",
+   "unreadable_fields": []
+  }
+ },
+ "07-garnier-g2026-341.pdf": {
+  "type": "clean PDF",
+  "status": "approved",
+  "reasons": [],
+  "printed": {
+   "document_type": "invoice",
+   "language": "fr",
+   "supplier_name": "Électricité Garnier",
+   "supplier_vat_number": "FR22333444555",
+   "supplier_iban": "FR7600000000000000000000002",
+   "invoice_number": "G2026/341",
+   "invoice_date": "2026-11-20",
+   "due_date": "2026-11-20",
+   "payment_terms": "Paiement à réception",
+   "currency": "EUR",
+   "lines": [
+    {
+     "description": "Dépannage tableau électrique",
+     "quantity": "1.5",
+     "unit_price": "64.00",
+     "amount": "96.00",
+     "vat_rate": "10"
+    },
+    {
+     "description": "Disjoncteur 20 A",
+     "quantity": "2",
+     "unit_price": "14.80",
+     "amount": "29.60",
+     "vat_rate": "10"
+    }
+   ],
+   "vat": [
+    {
+     "rate": "10",
+     "base": "125.60",
+     "amount": "12.56"
+    }
+   ],
+   "total_net": "125.60",
+   "total_vat": "12.56",
+   "total_gross": "138.16",
+   "unreadable_fields": []
+  }
+ },
+ "08-garnier-g2026-366.pdf": {
+  "type": "clean PDF",
+  "status": "approved",
+  "reasons": [],
+  "printed": {
+   "document_type": "invoice",
+   "language": "fr",
+   "supplier_name": "Électricité Garnier",
+   "supplier_vat_number": "FR22333444555",
+   "supplier_iban": "FR7600000000000000000000002",
+   "invoice_number": "G2026/366",
+   "invoice_date": "2026-12-08",
+   "due_date": "2026-12-08",
+   "payment_terms": "Paiement à réception",
+   "currency": "EUR",
+   "lines": [
+    {
+     "description": "Installation de prises",
+     "quantity": "6",
+     "unit_price": "42.00",
+     "amount": "252.00",
+     "vat_rate": "10"
+    },
+    {
+     "description": "Luminaires LED pour l'atelier",
+     "quantity": "8",
+     "unit_price": "159.90",
+     "amount": "1279.20",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Déplacement",
+     "quantity": "1",
+     "unit_price": "35.00",
+     "amount": "35.00",
+     "vat_rate": "10"
+    }
+   ],
+   "vat": [
+    {
+     "rate": "10",
+     "base": "287.00",
+     "amount": "28.70"
+    },
+    {
+     "rate": "20",
+     "base": "1279.20",
+     "amount": "255.84"
+    }
+   ],
+   "total_net": "1566.20",
+   "total_vat": "284.54",
+   "total_gross": "1850.74",
+   "unreadable_fields": []
+  }
+ },
+ "09-brightside-b-5520.pdf": {
+  "type": "clean PDF",
+  "status": "approved",
+  "reasons": [],
+  "printed": {
+   "document_type": "invoice",
+   "language": "en",
+   "supplier_name": "Brightside Cleaning",
+   "supplier_vat_number": "IE1234567X",
+   "supplier_iban": "IE00TEST00000000000003",
+   "invoice_number": "B-5520",
+   "invoice_date": "2026-11-30",
+   "due_date": "2026-12-30",
+   "payment_terms": "Net 30 days",
+   "currency": "EUR",
+   "lines": [
+    {
+     "description": "Office cleaning, November",
+     "quantity": "4",
+     "unit_price": "95.00",
+     "amount": "380.00",
+     "vat_rate": "0"
+    }
+   ],
+   "vat": [
+    {
+     "rate": "0",
+     "base": "380.00",
+     "amount": "0.00"
+    }
+   ],
+   "total_net": "380.00",
+   "total_vat": "0.00",
+   "total_gross": "380.00",
+   "unreadable_fields": []
+  }
+ },
+ "10-moreau-long-2-pages.pdf": {
+  "type": "clean PDF",
+  "status": "approved",
+  "reasons": [],
+  "printed": {
+   "document_type": "invoice",
+   "language": "fr",
+   "supplier_name": "Papeterie Moreau SARL",
+   "supplier_vat_number": "FR11222333444",
+   "supplier_iban": "FR7600000000000000000000001",
+   "invoice_number": "FM-2026-1210",
+   "invoice_date": "2026-12-04",
+   "due_date": "2027-01-03",
+   "payment_terms": "Paiement à 30 jours",
+   "currency": "EUR",
+   "lines": [
+    {
+     "description": "Fourniture de bureau réf. 1000",
+     "quantity": "1",
+     "unit_price": "3.00",
+     "amount": "3.00",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Fourniture de bureau réf. 1001",
+     "quantity": "2",
+     "unit_price": "3.35",
+     "amount": "6.70",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Fourniture de bureau réf. 1002",
+     "quantity": "3",
+     "unit_price": "3.70",
+     "amount": "11.10",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Fourniture de bureau réf. 1003",
+     "quantity": "4",
+     "unit_price": "4.05",
+     "amount": "16.20",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Fourniture de bureau réf. 1004",
+     "quantity": "1",
+     "unit_price": "4.40",
+     "amount": "4.40",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Fourniture de bureau réf. 1005",
+     "quantity": "2",
+     "unit_price": "4.75",
+     "amount": "9.50",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Fourniture de bureau réf. 1006",
+     "quantity": "3",
+     "unit_price": "5.10",
+     "amount": "15.30",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Fourniture de bureau réf. 1007",
+     "quantity": "4",
+     "unit_price": "5.45",
+     "amount": "21.80",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Fourniture de bureau réf. 1008",
+     "quantity": "1",
+     "unit_price": "5.80",
+     "amount": "5.80",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Fourniture de bureau réf. 1009",
+     "quantity": "2",
+     "unit_price": "6.15",
+     "amount": "12.30",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Fourniture de bureau réf. 1010",
+     "quantity": "3",
+     "unit_price": "6.50",
+     "amount": "19.50",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Fourniture de bureau réf. 1011",
+     "quantity": "4",
+     "unit_price": "6.85",
+     "amount": "27.40",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Fourniture de bureau réf. 1012",
+     "quantity": "1",
+     "unit_price": "7.20",
+     "amount": "7.20",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Fourniture de bureau réf. 1013",
+     "quantity": "2",
+     "unit_price": "7.55",
+     "amount": "15.10",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Fourniture de bureau réf. 1014",
+     "quantity": "3",
+     "unit_price": "7.90",
+     "amount": "23.70",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Fourniture de bureau réf. 1015",
+     "quantity": "4",
+     "unit_price": "8.25",
+     "amount": "33.00",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Fourniture de bureau réf. 1016",
+     "quantity": "1",
+     "unit_price": "8.60",
+     "amount": "8.60",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Fourniture de bureau réf. 1017",
+     "quantity": "2",
+     "unit_price": "8.95",
+     "amount": "17.90",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Fourniture de bureau réf. 1018",
+     "quantity": "3",
+     "unit_price": "9.30",
+     "amount": "27.90",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Fourniture de bureau réf. 1019",
+     "quantity": "4",
+     "unit_price": "9.65",
+     "amount": "38.60",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Fourniture de bureau réf. 1020",
+     "quantity": "1",
+     "unit_price": "10.00",
+     "amount": "10.00",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Fourniture de bureau réf. 1021",
+     "quantity": "2",
+     "unit_price": "10.35",
+     "amount": "20.70",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Fourniture de bureau réf. 1022",
+     "quantity": "3",
+     "unit_price": "10.70",
+     "amount": "32.10",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Fourniture de bureau réf. 1023",
+     "quantity": "4",
+     "unit_price": "11.05",
+     "amount": "44.20",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Fourniture de bureau réf. 1024",
+     "quantity": "1",
+     "unit_price": "11.40",
+     "amount": "11.40",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Fourniture de bureau réf. 1025",
+     "quantity": "2",
+     "unit_price": "11.75",
+     "amount": "23.50",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Fourniture de bureau réf. 1026",
+     "quantity": "3",
+     "unit_price": "12.10",
+     "amount": "36.30",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Fourniture de bureau réf. 1027",
+     "quantity": "4",
+     "unit_price": "12.45",
+     "amount": "49.80",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Fourniture de bureau réf. 1028",
+     "quantity": "1",
+     "unit_price": "12.80",
+     "amount": "12.80",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Fourniture de bureau réf. 1029",
+     "quantity": "2",
+     "unit_price": "13.15",
+     "amount": "26.30",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Fourniture de bureau réf. 1030",
+     "quantity": "3",
+     "unit_price": "13.50",
+     "amount": "40.50",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Fourniture de bureau réf. 1031",
+     "quantity": "4",
+     "unit_price": "13.85",
+     "amount": "55.40",
+     "vat_rate": "20"
+    }
+   ],
+   "vat": [
+    {
+     "rate": "20",
+     "base": "688.00",
+     "amount": "137.60"
+    }
+   ],
+   "total_net": "688.00",
+   "total_vat": "137.60",
+   "total_gross": "825.60",
+   "unreadable_fields": []
+  }
+ },
+ "11-garnier-blurry-scan.pdf": {
+  "type": "blurry scan",
+  "status": "review",
+  "reasons": [
+   "unreadable_field"
+  ],
+  "printed": {
+   "document_type": "invoice",
+   "language": "fr",
+   "supplier_name": "Électricité Garnier",
+   "supplier_vat_number": "FR22333444555",
+   "supplier_iban": "FR7600000000000000000000002",
+   "invoice_number": "G2026/352",
+   "invoice_date": "2026-11-27",
+   "due_date": "2026-11-27",
+   "payment_terms": "Paiement à réception",
+   "currency": "EUR",
+   "lines": [
+    {
+     "description": "Remplacement de l'interrupteur différentiel",
+     "quantity": "1",
+     "unit_price": "128.40",
+     "amount": "128.40",
+     "vat_rate": "10"
+    },
+    {
+     "description": "Main-d'œuvre",
+     "quantity": "2",
+     "unit_price": "64.00",
+     "amount": "128.00",
+     "vat_rate": "10"
+    }
+   ],
+   "vat": [
+    {
+     "rate": "10",
+     "base": "256.40",
+     "amount": "25.64"
+    }
+   ],
+   "total_net": "256.40",
+   "total_vat": "25.64",
+   "total_gross": "282.04",
+   "unreadable_fields": []
+  }
+ },
+ "12-brightside-phone-photo.jpg": {
+  "type": "photo",
+  "status": "approved",
+  "reasons": [],
+  "printed": {
+   "document_type": "invoice",
+   "language": "en",
+   "supplier_name": "Brightside Cleaning",
+   "supplier_vat_number": "IE1234567X",
+   "supplier_iban": "IE00TEST00000000000003",
+   "invoice_number": "B-5533",
+   "invoice_date": "2026-12-07",
+   "due_date": "2027-01-06",
+   "payment_terms": "Net 30 days",
+   "currency": "EUR",
+   "lines": [
+    {
+     "description": "Window cleaning",
+     "quantity": "1",
+     "unit_price": "140.00",
+     "amount": "140.00",
+     "vat_rate": "0"
+    },
+    {
+     "description": "Office cleaning, first week of December",
+     "quantity": "1",
+     "unit_price": "95.00",
+     "amount": "95.00",
+     "vat_rate": "0"
+    }
+   ],
+   "vat": [
+    {
+     "rate": "0",
+     "base": "235.00",
+     "amount": "0.00"
+    }
+   ],
+   "total_net": "235.00",
+   "total_vat": "0.00",
+   "total_gross": "235.00",
+   "unreadable_fields": []
+  }
+ },
+ "13-northwind-nw-88213-copy.pdf": {
+  "type": "problem",
+  "status": "review",
+  "reasons": [
+   "duplicate_number"
+  ],
+  "printed": {
+   "document_type": "invoice",
+   "language": "en",
+   "supplier_name": "Northwind Hosting Ltd",
+   "supplier_vat_number": "GB111222333",
+   "supplier_iban": "GB00TEST00000000000001",
+   "invoice_number": "NW-88213",
+   "invoice_date": "2026-11-01",
+   "due_date": "2026-11-15",
+   "payment_terms": "Net 14 days",
+   "currency": "EUR",
+   "lines": [
+    {
+     "description": "Managed server, November",
+     "quantity": "1",
+     "unit_price": "249.00",
+     "amount": "249.00",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Extra backup space, 200 GB",
+     "quantity": "2",
+     "unit_price": "12.50",
+     "amount": "25.00",
+     "vat_rate": "20"
+    }
+   ],
+   "vat": [
+    {
+     "rate": "20",
+     "base": "274.00",
+     "amount": "54.80"
+    }
+   ],
+   "total_net": "274.00",
+   "total_vat": "54.80",
+   "total_gross": "328.80",
+   "unreadable_fields": []
+  }
+ },
+ "14-moreau-wrong-total.pdf": {
+  "type": "problem",
+  "status": "review",
+  "reasons": [
+   "total_mismatch"
+  ],
+  "printed": {
+   "document_type": "invoice",
+   "language": "fr",
+   "supplier_name": "Papeterie Moreau SARL",
+   "supplier_vat_number": "FR11222333444",
+   "supplier_iban": "FR7600000000000000000000001",
+   "invoice_number": "FM-2026-1217",
+   "invoice_date": "2026-12-09",
+   "due_date": "2027-01-08",
+   "payment_terms": "Paiement à 30 jours",
+   "currency": "EUR",
+   "lines": [
+    {
+     "description": "Agendas 2027",
+     "quantity": "10",
+     "unit_price": "11.20",
+     "amount": "112.00",
+     "vat_rate": "20"
+    },
+    {
+     "description": "Stylos, boîte de 50",
+     "quantity": "2",
+     "unit_price": "16.40",
+     "amount": "32.80",
+     "vat_rate": "20"
+    }
+   ],
+   "vat": [
+    {
+     "rate": "20",
+     "base": "144.80",
+     "amount": "28.96"
+    }
+   ],
+   "total_net": "144.80",
+   "total_vat": "28.96",
+   "total_gross": "183.76",
+   "unreadable_fields": []
+  }
+ },
+ "15-delta-unknown-supplier.pdf": {
+  "type": "problem",
+  "status": "review",
+  "reasons": [
+   "unknown_supplier"
+  ],
+  "printed": {
+   "document_type": "invoice",
+   "language": "fr",
+   "supplier_name": "Delta Signs SAS",
+   "supplier_vat_number": "FR99888777666",
+   "supplier_iban": "FR7600000000000000000000009",
+   "invoice_number": "DS-0098",
+   "invoice_date": "2026-12-10",
+   "due_date": "2027-01-09",
+   "payment_terms": "Paiement à 30 jours",
+   "currency": "EUR",
+   "lines": [
+    {
+     "description": "Enseigne lumineuse, acompte",
+     "quantity": "1",
+     "unit_price": "480.00",
+     "amount": "480.00",
+     "vat_rate": "20"
+    }
+   ],
+   "vat": [
+    {
+     "rate": "20",
+     "base": "480.00",
+     "amount": "96.00"
+    }
+   ],
+   "total_net": "480.00",
+   "total_vat": "96.00",
+   "total_gross": "576.00",
+   "unreadable_fields": []
+  }
+ },
+ "16-garnier-above-limit.pdf": {
+  "type": "problem",
+  "status": "review",
+  "reasons": [
+   "above_limit"
+  ],
+  "printed": {
+   "document_type": "invoice",
+   "language": "fr",
+   "supplier_name": "Électricité Garnier",
+   "supplier_vat_number": "FR22333444555",
+   "supplier_iban": "FR7600000000000000000000002",
+   "invoice_number": "G2026/370",
+   "invoice_date": "2026-12-14",
+   "due_date": "2026-12-14",
+   "payment_terms": "Paiement à réception",
+   "currency": "EUR",
+   "lines": [
+    {
+     "description": "Mise aux normes de l'atelier",
+     "quantity": "1",
+     "unit_price": "6850.00",
+     "amount": "6850.00",
+     "vat_rate": "20"
+    }
+   ],
+   "vat": [
+    {
+     "rate": "20",
+     "base": "6850.00",
+     "amount": "1370.00"
+    }
+   ],
+   "total_net": "6850.00",
+   "total_vat": "1370.00",
+   "total_gross": "8220.00",
+   "unreadable_fields": []
+  }
+ },
+ "17-northwind-new-bank-account.pdf": {
+  "type": "problem",
+  "status": "review",
+  "reasons": [
+   "bank_details_changed"
+  ],
+  "printed": {
+   "document_type": "invoice",
+   "language": "en",
+   "supplier_name": "Northwind Hosting Ltd",
+   "supplier_vat_number": "GB111222333",
+   "supplier_iban": "GB00TEST00000000009999",
+   "invoice_number": "NW-88902",
+   "invoice_date": "2026-12-15",
+   "due_date": "2026-12-29",
+   "payment_terms": "Net 14 days",
+   "currency": "EUR",
+   "lines": [
+    {
+     "description": "Migration work",
+     "quantity": "4",
+     "unit_price": "85.00",
+     "amount": "340.00",
+     "vat_rate": "20"
+    }
+   ],
+   "vat": [
+    {
+     "rate": "20",
+     "base": "340.00",
+     "amount": "68.00"
+    }
+   ],
+   "total_net": "340.00",
+   "total_vat": "68.00",
+   "total_gross": "408.00",
+   "unreadable_fields": []
+  }
+ },
+ "18-moreau-credit-note.pdf": {
+  "type": "problem",
+  "status": "review",
+  "reasons": [
+   "credit_note"
+  ],
+  "printed": {
+   "document_type": "credit_note",
+   "language": "fr",
+   "supplier_name": "Papeterie Moreau SARL",
+   "supplier_vat_number": "FR11222333444",
+   "supplier_iban": "FR7600000000000000000000001",
+   "invoice_number": "AV-2026-031",
+   "invoice_date": "2026-12-11",
+   "due_date": "2026-12-11",
+   "payment_terms": "Paiement à 30 jours",
+   "currency": "EUR",
+   "lines": [
+    {
+     "description": "Retour de classeurs à levier",
+     "quantity": "5",
+     "unit_price": "2.35",
+     "amount": "11.75",
+     "vat_rate": "20"
+    }
+   ],
+   "vat": [
+    {
+     "rate": "20",
+     "base": "11.75",
+     "amount": "2.35"
+    }
+   ],
+   "total_net": "11.75",
+   "total_vat": "2.35",
+   "total_gross": "14.10",
+   "unreadable_fields": []
+  }
+ },
+ "19-brightside-b-5541.pdf": {
+  "type": "clean PDF",
+  "status": "approved",
+  "reasons": [],
+  "printed": {
+   "document_type": "invoice",
+   "language": "en",
+   "supplier_name": "Brightside Cleaning",
+   "supplier_vat_number": "IE1234567X",
+   "supplier_iban": "IE00TEST00000000000003",
+   "invoice_number": "B-5541",
+   "invoice_date": "2026-12-14",
+   "due_date": "2027-01-13",
+   "payment_terms": "Net 30 days",
+   "currency": "EUR",
+   "lines": [
+    {
+     "description": "Office cleaning, second week of December",
+     "quantity": "1",
+     "unit_price": "95.00",
+     "amount": "95.00",
+     "vat_rate": "0"
+    }
+   ],
+   "vat": [
+    {
+     "rate": "0",
+     "base": "95.00",
+     "amount": "0.00"
+    }
+   ],
+   "total_net": "95.00",
+   "total_vat": "0.00",
+   "total_gross": "95.00",
+   "unreadable_fields": []
+  }
+ },
+ "20-moreau-delivery-note.pdf": {
+  "type": "not an invoice",
+  "status": "review",
+  "reasons": [
+   "not_an_invoice"
+  ],
+  "printed": {
+   "document_type": "other",
+   "language": "fr",
+   "supplier_name": "Papeterie Moreau SARL",
+   "lines": [],
+   "vat": [],
+   "unreadable_fields": [],
+   "supplier_vat_number": null,
+   "supplier_iban": null,
+   "invoice_number": null,
+   "invoice_date": null,
+   "due_date": null,
+   "payment_terms": null,
+   "currency": null,
+   "total_net": null,
+   "total_vat": null,
+   "total_gross": null
+  }
+ },
+ "21-corrupted.pdf": {
+  "type": "damaged file",
+  "status": "review",
+  "reasons": [
+   "unreadable_document"
+  ],
+  "printed": null
+ }
+}

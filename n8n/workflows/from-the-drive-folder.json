@@ -1,0 +1,369 @@
+{
+  "id": "invoicesDrive001",
+  "name": "Invoices: From the Drive folder",
+  "active": false,
+  "nodes": [
+    {
+      "id": "invoicesDrive001-1",
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "* * * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "invoicesDrive001-2",
+      "name": "List new files",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "options": {
+          "timeout": 60000
+        },
+        "url": "https://www.googleapis.com/drive/v3/files",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "'YOUR_INTAKE_FOLDER_ID' in parents and trashed = false and mimeType != 'application/vnd.google-apps.folder'"
+            },
+            {
+              "name": "orderBy",
+              "value": "createdTime"
+            },
+            {
+              "name": "pageSize",
+              "value": "25"
+            },
+            {
+              "name": "fields",
+              "value": "files(id,name,mimeType,webViewLink)"
+            },
+            {
+              "name": "supportsAllDrives",
+              "value": "true"
+            },
+            {
+              "name": "includeItemsFromAllDrives",
+              "value": "true"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "oAuth2Api": {
+          "id": "invCredGoogle001",
+          "name": "Invoices: Google sign-in"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "invoicesDrive001-3",
+      "name": "One item per file",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return $input.first().json.files.map((file) => ({ json: file }));"
+      }
+    },
+    {
+      "id": "invoicesDrive001-4",
+      "name": "Download",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "options": {
+          "timeout": 60000,
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          }
+        },
+        "url": "=https://www.googleapis.com/drive/v3/files/{{ $json.id }}{{ $json.mimeType.startsWith('application/vnd.google-apps.') ? '/export?mimeType=application/pdf' : '?alt=media&supportsAllDrives=true' }}"
+      },
+      "credentials": {
+        "oAuth2Api": {
+          "id": "invCredGoogle001",
+          "name": "Invoices: Google sign-in"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "invoicesDrive001-5",
+      "name": "Describe",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().map((item, i) => {\n  const file = $('One item per file').itemMatching(i).json;\n  return { json: { source: 'drive', source_id: file.id, filename: file.name, link: file.webViewLink || '' }, binary: item.binary, pairedItem: i };\n});"
+      }
+    },
+    {
+      "id": "invoicesDrive001-6",
+      "name": "Hand to the service",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 60000
+        },
+        "method": "POST",
+        "url": "http://app:8000/intake",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "data"
+            },
+            {
+              "parameterType": "formData",
+              "name": "source",
+              "value": "={{ $json.source }}"
+            },
+            {
+              "parameterType": "formData",
+              "name": "source_id",
+              "value": "={{ $json.source_id }}"
+            },
+            {
+              "parameterType": "formData",
+              "name": "filename",
+              "value": "={{ $json.filename }}"
+            },
+            {
+              "parameterType": "formData",
+              "name": "link",
+              "value": "={{ $json.link }}"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "invCredService01",
+          "name": "Invoices: intake key"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "invoicesDrive001-7",
+      "name": "Move to done",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "options": {
+          "timeout": 60000
+        },
+        "method": "PATCH",
+        "url": "=https://www.googleapis.com/drive/v3/files/{{ $('Describe').item.json.source_id }}",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "addParents",
+              "value": "YOUR_DONE_FOLDER_ID"
+            },
+            {
+              "name": "removeParents",
+              "value": "YOUR_INTAKE_FOLDER_ID"
+            },
+            {
+              "name": "supportsAllDrives",
+              "value": "true"
+            },
+            {
+              "name": "fields",
+              "value": "id"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({}) }}"
+      },
+      "credentials": {
+        "oAuth2Api": {
+          "id": "invCredGoogle001",
+          "name": "Invoices: Google sign-in"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "invoicesDrive001-8",
+      "name": "Report failures",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        400
+      ],
+      "parameters": {
+        "jsCode": "const first = $input.first().json;\nconst reason = typeof first.error === 'string' ? first.error : (first.error && first.error.message) || 'unknown reason';\nthrow new Error($input.all().length + ' document(s) could not be taken in and will be tried again. First reason: ' + reason);"
+      }
+    }
+  ],
+  "connections": {
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "List new files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List new files": {
+      "main": [
+        [
+          {
+            "node": "One item per file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per file": {
+      "main": [
+        [
+          {
+            "node": "Download",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download": {
+      "main": [
+        [
+          {
+            "node": "Describe",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report failures",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Describe": {
+      "main": [
+        [
+          {
+            "node": "Hand to the service",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hand to the service": {
+      "main": [
+        [
+          {
+            "node": "Move to done",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report failures",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Move to done": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Report failures",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Paris",
+    "errorWorkflow": "invoicesErrors01"
+  }
+}

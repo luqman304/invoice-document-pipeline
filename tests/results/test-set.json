@@ -1,0 +1,111 @@
+{
+ "note": "Run against the local sandbox. The AI is a stand-in that knows each file, so this checks the pipeline and the rules, not reading accuracy.",
+ "documents": 21,
+ "approved_automatically": 12,
+ "flagged": 9,
+ "written_twice": 0,
+ "results": {
+  "01-moreau-fm-2026-1101.pdf": {
+   "status": "approved",
+   "reasons": []
+  },
+  "02-moreau-fm-2026-1148.pdf": {
+   "status": "approved",
+   "reasons": []
+  },
+  "03-moreau-fm-2026-1203.pdf": {
+   "status": "approved",
+   "reasons": []
+  },
+  "04-northwind-nw-88213.pdf": {
+   "status": "approved",
+   "reasons": []
+  },
+  "05-northwind-nw-88790.pdf": {
+   "status": "approved",
+   "reasons": []
+  },
+  "06-northwind-nw-88791.pdf": {
+   "status": "approved",
+   "reasons": []
+  },
+  "07-garnier-g2026-341.pdf": {
+   "status": "approved",
+   "reasons": []
+  },
+  "08-garnier-g2026-366.pdf": {
+   "status": "approved",
+   "reasons": []
+  },
+  "09-brightside-b-5520.pdf": {
+   "status": "approved",
+   "reasons": []
+  },
+  "10-moreau-long-2-pages.pdf": {
+   "status": "approved",
+   "reasons": []
+  },
+  "11-garnier-blurry-scan.pdf": {
+   "status": "review",
+   "reasons": [
+    "Due date cannot be read with certainty."
+   ]
+  },
+  "12-brightside-phone-photo.jpg": {
+   "status": "approved",
+   "reasons": []
+  },
+  "13-northwind-nw-88213-copy.pdf": {
+   "status": "review",
+   "reasons": [
+    "Invoice NW-88213 from this supplier was already received (document 4)."
+   ]
+  },
+  "14-moreau-wrong-total.pdf": {
+   "status": "review",
+   "reasons": [
+    "Net 144.80 plus VAT 28.96 is 173.76, but the total says 183.76."
+   ]
+  },
+  "15-delta-unknown-supplier.pdf": {
+   "status": "review",
+   "reasons": [
+    "Delta Signs SAS is not in the supplier list."
+   ]
+  },
+  "16-garnier-above-limit.pdf": {
+   "status": "review",
+   "reasons": [
+    "The total is above 5000.00, so a person has to approve it."
+   ]
+  },
+  "17-northwind-new-bank-account.pdf": {
+   "status": "review",
+   "reasons": [
+    "The bank account is not the one on file for this supplier. Call them on a known number before paying."
+   ]
+  },
+  "18-moreau-credit-note.pdf": {
+   "status": "review",
+   "reasons": [
+    "This is a credit note. Credit notes are always checked by a person."
+   ]
+  },
+  "19-brightside-b-5541.pdf": {
+   "status": "approved",
+   "reasons": []
+  },
+  "20-moreau-delivery-note.pdf": {
+   "status": "review",
+   "reasons": [
+    "This does not look like an invoice."
+   ]
+  },
+  "21-corrupted.pdf": {
+   "status": "review",
+   "reasons": [
+    "This file cannot be read: the PDF is damaged or protected by a password."
+   ]
+  }
+ }
+}

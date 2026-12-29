@@ -1,0 +1,18 @@
+{
+  "sample_data": true,
+  "business": {"name": "Atelier Lumen", "vat_number": "FR00123456789"},
+  "timezone": "Europe/Paris",
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "ocr": "mistral",
+  "rules": {
+    "rounding_tolerance": "0.02",
+    "auto_approve_limit": "5000.00",
+    "currencies": ["EUR"],
+    "vat_rates": ["0", "2.1", "5.5", "10", "20"],
+    "max_age_days": 400,
+    "max_pages": 20
+  },
+  "quickbooks": {"expense_account_id": "7", "vat_account_id": "90", "multicurrency": false},
+  "summary_hour": 18
+}

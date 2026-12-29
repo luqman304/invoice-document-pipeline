@@ -1,0 +1,94 @@
+{
+  "id": "invoicesHealth01",
+  "name": "Invoices: Health check",
+  "active": false,
+  "nodes": [
+    {
+      "id": "invoicesHealth01-1",
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "*/5 * * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "invoicesHealth01-2",
+      "name": "Ask the service",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        },
+        "url": "http://app:8000/health"
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "invoicesHealth01-3",
+      "name": "Speak up if it is failing",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const h = $input.first().json;\nif (h.status !== 'ok') throw new Error('The invoice service reports a problem: ' + JSON.stringify(h).slice(0, 300));\nreturn [];"
+      }
+    }
+  ],
+  "connections": {
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Ask the service",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask the service": {
+      "main": [
+        [
+          {
+            "node": "Speak up if it is failing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Paris",
+    "errorWorkflow": "invoicesErrors01"
+  }
+}

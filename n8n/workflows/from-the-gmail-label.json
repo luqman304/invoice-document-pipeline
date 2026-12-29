@@ -1,0 +1,543 @@
+{
+  "id": "invoicesGmail001",
+  "name": "Invoices: From the Gmail label",
+  "active": false,
+  "nodes": [
+    {
+      "id": "invoicesGmail001-1",
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "* * * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "invoicesGmail001-2",
+      "name": "Read labels",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "options": {
+          "timeout": 60000
+        },
+        "url": "https://gmail.googleapis.com/gmail/v1/users/me/labels"
+      },
+      "credentials": {
+        "oAuth2Api": {
+          "id": "invCredGoogle001",
+          "name": "Invoices: Google sign-in"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "invoicesGmail001-3",
+      "name": "Find our labels",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const id = (name) => { const l = $input.first().json.labels.find((x) => x.name === name); if (!l) throw new Error('Gmail has no label called \"' + name + '\"'); return l.id; };\nreturn [{ json: { from: id(\"Invoices\"), to: id(\"Invoices/Done\") } }];"
+      }
+    },
+    {
+      "id": "invoicesGmail001-4",
+      "name": "List new emails",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "options": {
+          "timeout": 60000
+        },
+        "url": "https://gmail.googleapis.com/gmail/v1/users/me/messages",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "labelIds",
+              "value": "={{ $json.from }}"
+            },
+            {
+              "name": "maxResults",
+              "value": "20"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "oAuth2Api": {
+          "id": "invCredGoogle001",
+          "name": "Invoices: Google sign-in"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "invoicesGmail001-5",
+      "name": "One item per email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return ($input.first().json.messages || []).map((m) => ({ json: { id: m.id } }));"
+      }
+    },
+    {
+      "id": "invoicesGmail001-6",
+      "name": "Read the email",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "options": {
+          "timeout": 60000
+        },
+        "url": "=https://gmail.googleapis.com/gmail/v1/users/me/messages/{{ $json.id }}",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "format",
+              "value": "full"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "oAuth2Api": {
+          "id": "invCredGoogle001",
+          "name": "Invoices: Google sign-in"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "invoicesGmail001-7",
+      "name": "Find attachments",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const out = [];\nfor (const [i, item] of $input.all().entries()) {\n  const m = item.json, found = [];\n  const header = (part, name) => ((part.headers || []).find((h) => h.name.toLowerCase() === name) || {}).value || '';\n  const walk = (part) => {\n    if (part.filename && part.body && part.body.attachmentId) {\n      const logo = part.mimeType.startsWith('image/') && header(part, 'content-disposition').startsWith('inline');\n      if (!logo && !/\\.(ics|p7s|vcf)$/i.test(part.filename)) found.push(part);\n    }\n    (part.parts || []).forEach(walk);\n  };\n  walk(m.payload);\n  const base = { source: 'gmail', message: m.id, link: 'https://mail.google.com/mail/#all/' + m.id, expected: Math.max(1, found.length) };\n  for (const p of found) out.push({ json: { ...base, source_id: m.id + ':' + p.partId, filename: p.filename, url: \"https://gmail.googleapis.com/gmail/v1\" + '/users/me/messages/' + m.id + '/attachments/' + p.body.attachmentId, mime: p.mimeType }, pairedItem: i });\n  // Nothing attached: a person has to see that too.\n  if (!found.length) out.push({ json: { ...base, source_id: m.id + ':none', filename: 'Email without a document: ' + header(m.payload, 'subject'), url: '' }, pairedItem: i });\n}\nreturn out;"
+      }
+    },
+    {
+      "id": "invoicesGmail001-8",
+      "name": "Has a file",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "file",
+              "leftValue": "={{ $json.url !== \"\" }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "invoicesGmail001-9",
+      "name": "Download attachment",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "options": {
+          "timeout": 60000
+        },
+        "url": "={{ $json.url }}"
+      },
+      "credentials": {
+        "oAuth2Api": {
+          "id": "invCredGoogle001",
+          "name": "Invoices: Google sign-in"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "invoicesGmail001-10",
+      "name": "Describe",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().map((item, i) => {\n  const about = $('Find attachments').itemMatching(i).json;\n  const data = String(item.json.data || '').replace(/-/g, '+').replace(/_/g, '/') || Buffer.from('This email had no document attached.').toString('base64');\n  return { json: about, binary: { data: { data, mimeType: about.mime || 'text/plain', fileName: about.filename } }, pairedItem: i };\n});"
+      }
+    },
+    {
+      "id": "invoicesGmail001-11",
+      "name": "Hand to the service",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2200,
+        0
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 60000
+        },
+        "method": "POST",
+        "url": "http://app:8000/intake",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "data"
+            },
+            {
+              "parameterType": "formData",
+              "name": "source",
+              "value": "={{ $json.source }}"
+            },
+            {
+              "parameterType": "formData",
+              "name": "source_id",
+              "value": "={{ $json.source_id }}"
+            },
+            {
+              "parameterType": "formData",
+              "name": "filename",
+              "value": "={{ $json.filename }}"
+            },
+            {
+              "parameterType": "formData",
+              "name": "link",
+              "value": "={{ $json.link }}"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "invCredService01",
+          "name": "Invoices: intake key"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "invoicesGmail001-12",
+      "name": "Emails that are complete",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2420,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const got = {};\n$input.all().forEach((item, i) => { const about = $('Describe').itemMatching(i).json; (got[about.message] ||= { expected: about.expected, count: 0 }).count++; });\nreturn Object.entries(got).filter(([, x]) => x.count >= x.expected).map(([id]) => ({ json: { id } }));"
+      }
+    },
+    {
+      "id": "invoicesGmail001-13",
+      "name": "Mark as done",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2640,
+        0
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "options": {
+          "timeout": 60000
+        },
+        "method": "POST",
+        "url": "=https://gmail.googleapis.com/gmail/v1/users/me/messages/{{ $json.id }}/modify",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ addLabelIds: [$('Find our labels').first().json.to], removeLabelIds: [$('Find our labels').first().json.from] }) }}"
+      },
+      "credentials": {
+        "oAuth2Api": {
+          "id": "invCredGoogle001",
+          "name": "Invoices: Google sign-in"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "invoicesGmail001-14",
+      "name": "Report failures",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        400
+      ],
+      "parameters": {
+        "jsCode": "const first = $input.first().json;\nconst reason = typeof first.error === 'string' ? first.error : (first.error && first.error.message) || 'unknown reason';\nthrow new Error($input.all().length + ' document(s) could not be taken in and will be tried again. First reason: ' + reason);"
+      }
+    }
+  ],
+  "connections": {
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Read labels",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read labels": {
+      "main": [
+        [
+          {
+            "node": "Find our labels",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find our labels": {
+      "main": [
+        [
+          {
+            "node": "List new emails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List new emails": {
+      "main": [
+        [
+          {
+            "node": "One item per email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per email": {
+      "main": [
+        [
+          {
+            "node": "Read the email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read the email": {
+      "main": [
+        [
+          {
+            "node": "Find attachments",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report failures",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find attachments": {
+      "main": [
+        [
+          {
+            "node": "Has a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has a file": {
+      "main": [
+        [
+          {
+            "node": "Download attachment",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Describe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download attachment": {
+      "main": [
+        [
+          {
+            "node": "Describe",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report failures",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Describe": {
+      "main": [
+        [
+          {
+            "node": "Hand to the service",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hand to the service": {
+      "main": [
+        [
+          {
+            "node": "Emails that are complete",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report failures",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Emails that are complete": {
+      "main": [
+        [
+          {
+            "node": "Mark as done",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark as done": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Report failures",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Paris",
+    "errorWorkflow": "invoicesErrors01"
+  }
+}

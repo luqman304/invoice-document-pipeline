@@ -1,0 +1,6 @@
+[
+  {"name": "Papeterie Moreau SARL", "aliases": ["Papeterie Moreau"], "vat_number": "FR11222333444", "iban": "FR7600000000000000000000001", "account_id": "20", "bc_vendor": "V-1001"},
+  {"name": "Northwind Hosting Ltd", "aliases": ["Northwind Hosting"], "vat_number": "GB111222333", "iban": "GB00TEST00000000000001", "account_id": "57", "bc_vendor": "V-1002"},
+  {"name": "Électricité Garnier", "aliases": ["Electricite Garnier SAS"], "vat_number": "FR22333444555", "iban": "FR7600000000000000000000002", "account_id": "76", "bc_vendor": "V-1003"},
+  {"name": "Brightside Cleaning", "aliases": ["Brightside Cleaning Services"], "vat_number": "IE1234567X", "iban": "IE00TEST00000000000003", "account_id": "7", "bc_vendor": "V-1004"}
+]

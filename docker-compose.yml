@@ -1,0 +1,40 @@
+services:
+  app:
+    build:
+      context: .
+      target: app # without the demo
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATA_DIR: /app/data
+      GOOGLE_SERVICE_ACCOUNT_FILE: /run/google.json
+    volumes:
+      - data:/app/data
+      - ${GOOGLE_SERVICE_ACCOUNT_FILE:-./google-service-account.json}:/run/google.json:ro
+  n8n:
+    image: n8nio/n8n:2.50.20
+    restart: unless-stopped
+    environment:
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?set N8N_ENCRYPTION_KEY in .env}
+      N8N_EDITOR_BASE_URL: ${N8N_PUBLIC_URL:-http://localhost:5678}
+      WEBHOOK_URL: ${N8N_PUBLIC_URL:-http://localhost:5678}/
+      GENERIC_TIMEZONE: ${TIMEZONE:-Europe/Paris}
+      EXECUTIONS_DATA_PRUNE: "true"
+      EXECUTIONS_DATA_MAX_AGE: 168
+      N8N_DIAGNOSTICS_ENABLED: "false"
+    # Only this computer can open the editor. Use an SSH tunnel to reach it on a server.
+    ports: ["127.0.0.1:5678:5678"]
+    volumes:
+      - n8n:/home/node/.n8n
+      - ./build:/build:ro
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    command: caddy reverse-proxy --from ${PUBLIC_URL:?set PUBLIC_URL in .env} --to app:8000
+    volumes:
+      - caddy:/data
+volumes:
+  data:
+  n8n:
+  caddy:

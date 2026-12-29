@@ -1,0 +1,39 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.11", cache: pip }
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: pytest -q
+  n8n:
+    # The intake on real n8n, with the real service.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.11", cache: pip }
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: pip install -e ".[dev]"
+      - run: npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/n8n" n8n@2.50.20
+      - run: N8N_BIN="$RUNNER_TEMP/n8n/node_modules/.bin/n8n" PYTHON=python node --test n8n/intake.test.mjs
+  image:
+    # The public demo has to fit a free server: 512 MB and a tenth of a processor.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -t invoices-demo .
+      - run: docker run -d --name demo -p 10000:10000 --memory 512m --cpus 0.1 invoices-demo
+      - run: for i in $(seq 240); do curl -fs localhost:10000/demo/health | grep '"ok"' && exit 0; sleep 1; done; docker logs demo; exit 1
+      - name: Six visitors, each with a private copy
+        run: python3 demo/check.py http://localhost:10000 6
+      - run: docker stats --no-stream demo; test "$(docker inspect -f '{{.State.OOMKilled}}' demo)" = false

@@ -1,0 +1,115 @@
+{
+  "id": "invoicesErrors01",
+  "name": "Invoices: Error alerts",
+  "active": false,
+  "nodes": [
+    {
+      "id": "invoicesErrors01-1",
+      "name": "On error",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "invoicesErrors01-2",
+      "name": "Once per half hour",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const e = $input.first().json, run = e.execution || {};\nconst reason = String((run.error && run.error.message) || (e.trigger && e.trigger.error && e.trigger.error.message) || 'unknown error').slice(0, 400);\nconst seen = $getWorkflowStaticData('global'), key = e.workflow.id, now = Date.now();\nif (seen[key] && now - seen[key] < 30 * 60 * 1000) return [];\nseen[key] = now;\nconst clean = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nreturn [{ json: { text: ':warning: *' + clean(e.workflow.name) + '* stopped at \"' + clean(run.lastNodeExecuted || 'start') + '\": ' + clean(reason) } }];"
+      }
+    },
+    {
+      "id": "invoicesErrors01-3",
+      "name": "Post to Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 60000
+        },
+        "method": "POST",
+        "url": "https://slack.com/api/chat.postMessage",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ channel: \"#invoices\", text: $json.text }) }}"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "invCredSlack0001",
+          "name": "Invoices: Slack bot token"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "invoicesErrors01-4",
+      "name": "Check Slack",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "jsCode": "if (!$input.first().json.ok) throw new Error('Slack refused the alert: ' + $input.first().json.error);\nreturn [];"
+      }
+    }
+  ],
+  "connections": {
+    "On error": {
+      "main": [
+        [
+          {
+            "node": "Once per half hour",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Once per half hour": {
+      "main": [
+        [
+          {
+            "node": "Post to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post to Slack": {
+      "main": [
+        [
+          {
+            "node": "Check Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Paris"
+  }
+}
